@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Survival – Sangamner Edition</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2>🏠 City Survival</h2>
+                    <span>Sangamner Edition</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#map">Map</a></li>
+                    <li><a href="#guides">Guides</a></li>
+                    <li><a href="#checklist">Checklist</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#dashboard" id="dashboard-link" style="display:none;">Dashboard</a></li>
+                    <li id="auth-nav">
+                        <a href="#" id="login-link">Login</a>
+                        <a href="#" id="register-link" style="display:none;">Register</a>
+                        <a href="#" id="logout-link" style="display:none;">Logout</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <button id="dark-toggle" class="dark-toggle">🌙</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Stay Safe in Sangamner</h1>
+                <p>Emergency preparedness for floods, fires, power outages & health crises in Ahilyanagar district.</p>
+                <div class="hero-buttons">
+                    <button class="cta-btn" onclick="scrollToSection('map')">Find Help Nearby</button>
+                    <button class="cta-btn secondary" onclick="scrollToSection('checklist')">My Checklist</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section id="map" class="map-section">
+            <div class="container">
+                <h2>Emergency Services Map - Sangamner</h2>
+                <p>Click markers for hospital, police, fire station details. Centered at 19.57°N, 74.21°E</p>
+                <div id="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3814.614!2d74.207!3d19.570!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDM0JzMTIuMCJOIDc0wrAxMicyMy4wIkE!5e0!3m2!1sen!2sin!4v1724!5m2!1sen!2sin"
+                        width="100%" height="400" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+                <div class="map-controls">
+                    <button id="get-location" class="btn">📍 Get My Location</button>
+                    <p id="location-status"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Contacts -->
+        <section id="contacts" class="contacts-section">
+            <div class="container">
+                <h2>Emergency Contacts</h2>
+                <div id="contacts-list" class="contacts-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Survival Guides -->
+        <section id="guides" class="guides-section">
+            <div class="container">
+                <h2>Sangamner Survival Guides</h2>
+                <div class="guides-grid">
+                    <div class="guide-card">
+                        <h3>🌊 Flood Safety</h3>
+                        <p>Pravara River area tips: Move to higher ground, avoid bridges...</p>
+                        <button class="btn">Read Guide</button>
+                    </div>
+                    <div class="guide-card">
+                        <h3>🔥 Fire Safety</h3>
+                        <p>Evacuation routes, fire extinguishers in Sangamner...</p>
+                        <button class="btn">Read Guide</button>
+                    </div>
+                    <div class="guide-card">
+                        <h3>⚡ Power Outage</h3>
+                        <p>Backup power, food storage during monsoons...</p>
+                        <button class="btn">Read Guide</button>
+                    </div>
+                    <div class="guide-card">
+                        <h3>🌡️ Heatwave</h3>
+                        <p>Maharashtra summer survival...</p>
+                        <button class="btn">Read Guide</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checklist -->
+        <section id="checklist" class="checklist-section">
+            <div class="container">
+                <h2>72-Hour Survival Checklist</h2>
+                <div class="checklist-container">
+                    <ul id="checklist-items" class="checklist">
+                        <!-- Populated by JS -->
+                    </ul>
+                    <div class="checklist-actions">
+                        <button id="save-checklist" class="btn primary" style="display:none;">💾 Save Checklist</button>
+                        <button id="reset-checklist" class="btn">Reset</button>
+                        <span id="checklist-progress">0/15 items</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulation -->
+        <section id="simulation" class="simulation-section">
+            <div class="container">
+                <h2>Flood Simulation - Test Your Skills</h2>
+                <div id="simulation-container">
+                    <div class="scenario">
+                        <h3>Scenario 1: Flood Warning</h3>
+                        <p>Sudden heavy rain on Pravara River. Sirens are sounding...</p>
+                        <div class="choices">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div id="simulation-score" style="display:none;">
+                        <h3>Your Score: <span id="score-value">0</span>/100</h3>
+                        <button id="restart-simulation">Play Again</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard (Logged in only) -->
+        <section id="dashboard" class="dashboard-section" style="display:none;">
+            <div class="container">
+                <h2>My Dashboard</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Checklist Status</h3>
+                        <div id="dashboard-checklist"></div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Best Simulation Score</h3>
+                        <div id="dashboard-score">0</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Auth Modals -->
+        <div id="auth-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="login-form">
+                    <h3>Login</h3>
+                    <form id="loginForm">
+                        <input type="email" placeholder="Email" required>
+                        <input type="password" placeholder="Password" required>
+                        <button type="submit" class="btn primary full">Login</button>
+                    </form>
+                    <p>New user? <a href="#" id="switch-register">Register</a></p>
+                </div>
+                <div id="register-form" style="display:none;">
+                    <h3>Register</h3>
+                    <form id="registerForm">
+                        <input type="text" placeholder="Username" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="password" placeholder="Password" required>
+                        <button type="submit" class="btn primary full">Register</button>
+                    </form>
+                    <p>Have account? <a href="#" id="switch-login">Login</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loader" class="loader" style="display:none;">
+            <div class="spinner"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 City Survival Sangamner. Stay Prepared. Stay Safe.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,66 @@
+[
+  {
+    "name": "District Hospital Sangamner",
+    "phone": "02425-222038",
+    "type": "hospital",
+    "address": "Sangamner, Ahmednagar",
+    "emergency": true
+  },
+  {
+    "name": "Sub District Hospital",
+    "phone": "02425-232333",
+    "type": "hospital",
+    "address": "Near Bus Stand, Sangamner",
+    "emergency": true
+  },
+  {
+    "name": "Sangamner City Police Station",
+    "phone": "100",
+    "type": "police",
+    "address": "Main Market, Sangamner",
+    "emergency": true
+  },
+  {
+    "name": "Sangamner Rural Police",
+    "phone": "02425-202199",
+    "type": "police",
+    "address": "Rural Area Coverage",
+    "emergency": true
+  },
+  {
+    "name": "Fire Station Sangamner",
+    "phone": "101",
+    "type": "fire",
+    "address": "Near ST Stand, Sangamner",
+    "emergency": true
+  },
+  {
+    "name": "Ambulance Service",
+    "phone": "108",
+    "type": "ambulance",
+    "emergency": true
+  },
+  {
+    "name": "Electricity Department (MSEDCL)",
+    "phone": "1912",
+    "type": "power",
+    "address": "Sangamner Division"
+  },
+  {
+    "name": "Water Supply Department",
+    "phone": "02425-232100",
+    "type": "water"
+  },
+  {
+    "name": "Municipal Corporation Sangamner",
+    "phone": "02425-233333",
+    "type": "civic"
+  },
+  {
+    "name": "NGO Disaster Relief",
+    "phone": "9422225478",
+    "type": "ngo",
+    "name_marathi": "संगमनेर आपत्ती निवारण"
+  }
+]
+
